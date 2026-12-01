@@ -78,11 +78,11 @@ def render_frame(phase: float = 0.0, background: Image.Image | None = None) -> I
     draw = ImageDraw.Draw(image)
     draw.line((sc(273), sc(19), sc(273), sc(75)), fill=(44, 112, 150, 150), width=sc(0.6))
     text(draw, (291, 20), "CURRENT RELEASE", FONT_LABEL, MUTED)
-    text(draw, (290, 38), "v0.9.0", FONT_VERSION, TEXT)
+    text(draw, (290, 38), "v0.10.0", FONT_VERSION, TEXT)
     text(draw, (292, 68), "AVAILABLE NOW", FONT_LABEL, (130, 213, 240))
     text(draw, (433, 20), "BETA RELEASE", FONT_LABEL, MUTED)
     text(draw, (431, 38), "BETA", FONT_VERSION, TEXT)
-    text(draw, (433, 68), "WINDOWS + LINUX", FONT_LABEL, (130, 213, 240))
+    text(draw, (433, 68), "WINDOWS x64", FONT_LABEL, (130, 213, 240))
 
     # A looping highlight echoes the splash bar without inventing a percentage.
     glow = Image.new("RGBA", image.size)

@@ -1,6 +1,6 @@
 {
   "title": "FLAtlas Dev Status",
-  "updated": "2026-10-31",
+  "updated": "2026-12-01",
   "summary": "Kompakter Entwicklungsstatus für den FLAtlas-Dialog. Die Anwendung liest diese JSON später direkt von flathack.github.io/flatlas/devstatus.json.",
   "sections": [
     {
@@ -8,8 +8,8 @@
       "items": [
         {
           "status": "done",
-          "label": "FLAtlas v0.9.0 Beta",
-          "text": "Veröffentlicht für Windows und Omarchy/Arch Linux: Live-Suche mit direkter Objekt- und IDS-Verwendungsnavigation, KI-Infocard-Entwürfe sowie Korrekturen an Speichern, Undo, Vorschauen und Updates."
+          "label": "FLAtlas v0.10.0 Beta",
+          "text": "Mit v0.10.0 für Windows x64 lassen sich Sternsysteme aus Vorlagen erzeugen und Hauptmenüszenen auf einer Zeitleiste animieren. Der Audio-Manager findet Sprachzeilen nach Fraktion, Basis oder NPC."
         },
         {
           "status": "in_progress",

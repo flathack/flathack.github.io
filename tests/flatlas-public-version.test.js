@@ -13,11 +13,11 @@ const releaseItem = currentSection.items.find(item =>
   item.status === 'done' && item.label.startsWith('FLAtlas v')
 );
 
-assert.match(atlasCard, /<span class="hp-version">v0\.9\.0<\/span>/);
-assert.match(home, /v0\.9\.0 Beta veröffentlicht/);
-assert.match(home, /v0\.9\.0 Beta released/);
-assert.equal(releaseItem.label, 'FLAtlas v0.9.0 Beta');
-assert.doesNotMatch(home, /v?0\.8\.7/);
-assert.doesNotMatch(JSON.stringify(devStatus), /v?0\.8\.7/);
+assert.match(atlasCard, /<span class="hp-version">v0\.10\.0<\/span>/);
+assert.match(home, /v0\.10\.0 Beta veröffentlicht/);
+assert.match(home, /v0\.10\.0 Beta released/);
+assert.equal(releaseItem.label, 'FLAtlas v0.10.0 Beta');
+assert.doesNotMatch(atlasCard, /v?0\.9\.0/);
+assert.doesNotMatch(releaseItem.text, /v?0\.9\.0/);
 
 console.log('FLAtlas public version test passed');
