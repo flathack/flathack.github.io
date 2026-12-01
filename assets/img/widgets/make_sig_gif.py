@@ -5,7 +5,7 @@ Generate an animated GIF forum signature for the FL Atlas Suite.
 Output: widget-animated-suite.gif  (800 × 100 px, ~3 s loop)
 
 Layout:
-    | Suite ring (dynamic) | Proj-1 bar + info | Proj-2 bar + info | Proj-3 bar + info |
+    Suite ring and one release column per project.
 
 Requires: Pillow
 """
@@ -25,15 +25,10 @@ DURATION_S = 3
 TOTAL_FRAMES = FPS * DURATION_S          # 72
 
 # ---------------------------------------------------------------------------
-# Column layout — matches HTML grid: 140px | 1fr | 1fr | 1fr
+# Column layout — matches the signature preview
 # ---------------------------------------------------------------------------
 BRAND_W = 86
-PROJ_W  = (W - BRAND_W) // 3            # ~238 each
-
 BRAND_X = 0
-PROJ1_X = BRAND_W
-PROJ2_X = BRAND_W + PROJ_W
-PROJ3_X = BRAND_W + PROJ_W * 2
 
 # Ring geometry (suite only)
 RING_R_OUT = 24
@@ -51,35 +46,42 @@ PROJECTS = [
         "name":    "FLAtlas",
         "version": "v0.10.0",
         "status":  "Released · Beta · Active",
-        "detail":  "System Blueprints · Menu Scenes · Audio",
+        "detail":  "Blueprints · Menu scenes · Audio",
         "target":  "→ v1.0",
         "pct":     89,
         "dot":     "green",
         "theme":   "red",
     },
     {
-        "name":    "FL Atlas — Savegame Editor",
-        "version": "v0.9.3",
-        "status":  "Released · Beta · Active",
-        "detail":  "Save Editing · Inventory · Ship Swap",
+        "name":    "FLAtlas Savegame Editor",
+        "version": "v1.0.0",
+        "status":  "Stable release",
+        "detail":  "Save editing · Trent preview",
         "target":  "Complete",
         "pct":     100,
         "dot":     "green",
         "theme":   "green",
     },
     {
-        "name":    "FL Lingo — Translator",
-        "version": "v0.2.2",
-        "status":  "Released · Full Release · Complete",
-        "detail":  "Relocalization · Auto-Translate · DLL Patch",
-        "target":  "Complete",
-        "pct":     100,
+        "name":    "FLAtlas Server",
+        "version": "v0.3.0",
+        "status":  "Windows · Linux (Wine)",
+        "detail":  "Multiplayer · Web console",
+        "dot":     "green",
+        "theme":   "green",
+    },
+    {
+        "name":    "FLRocket",
+        "version": "v0.6.7",
+        "status":  "Windows",
+        "detail":  "Mod launcher · Language packs",
         "dot":     "green",
         "theme":   "green",
     },
 ]
 
-SUITE_PCT = round(sum(project["pct"] for project in PROJECTS) / len(PROJECTS))
+PROJ_W = (W - BRAND_W) // len(PROJECTS)
+PROJECT_X = [BRAND_W + i * PROJ_W for i in range(len(PROJECTS))]
 
 # ---------------------------------------------------------------------------
 # Colours
@@ -94,8 +96,8 @@ GREEN_BRIGHT = (52, 208, 88)
 GREEN_MID    = (122, 229, 155)
 TEXT_WHITE   = (244, 248, 255)
 TEXT_MUTED   = (139, 149, 168)
-TEXT_SUB     = (94, 106, 126)
-TEXT_DIM     = (74, 85, 104)
+TEXT_SUB     = (154, 168, 189)
+TEXT_DIM     = (135, 148, 166)
 RING_TRACK   = (40, 20, 25)
 BAR_TRACK    = (30, 36, 48)
 DIVIDER      = (44, 52, 66)
@@ -122,10 +124,10 @@ def _load_font(names: list[str], size: int) -> ImageFont.FreeTypeFont:
 
 font_pct_lg   = _load_font(["consola.ttf", "consolab.ttf", "arial.ttf"], 12)
 font_ring_sub = _load_font(["segoeuil.ttf", "segoeui.ttf", "arial.ttf"], 7)
-font_name     = _load_font(["segoeuib.ttf", "segoeui.ttf", "arialbd.ttf"], 10)
-font_version  = _load_font(["segoeuib.ttf", "segoeui.ttf", "arialbd.ttf"], 8)
-font_status   = _load_font(["segoeuil.ttf", "segoeui.ttf", "arial.ttf"], 7)
-font_detail   = _load_font(["segoeuil.ttf", "segoeui.ttf", "arial.ttf"], 7)
+font_name     = _load_font(["segoeuib.ttf", "segoeui.ttf", "arialbd.ttf"], 11)
+font_version  = _load_font(["segoeuib.ttf", "segoeui.ttf", "arialbd.ttf"], 9)
+font_status   = _load_font(["segoeuil.ttf", "segoeui.ttf", "arial.ttf"], 9)
+font_detail   = _load_font(["segoeuil.ttf", "segoeui.ttf", "arial.ttf"], 8)
 font_pct_bar  = _load_font(["segoeuib.ttf", "consolab.ttf", "arialbd.ttf"], 8)
 font_brand    = _load_font(["segoeuib.ttf", "segoeui.ttf", "arialbd.ttf"], 7)
 font_foot     = _load_font(["segoeuil.ttf", "segoeui.ttf", "arial.ttf"], 6)
@@ -175,14 +177,14 @@ def render_frame(frame_idx: int, total: int) -> Image.Image:
         draw.line([(BRAND_X, y), (BRAND_X + BRAND_W - 1, y)], fill=c)
 
     # Project columns
-    for col_x in (PROJ1_X, PROJ2_X, PROJ3_X):
+    for col_x in PROJECT_X:
         for y in range(H):
             ty = y / H
             c = lerp_color(BG_MID, BG_DARK, ty)
             draw.line([(col_x, y), (col_x + PROJ_W - 1, y)], fill=c)
 
     # ── Dividers ──
-    for dx in (BRAND_W, PROJ2_X, PROJ3_X):
+    for dx in PROJECT_X:
         draw.line([(dx, 0), (dx, H)], fill=DIVIDER)
 
     # ══════════════════════════════════════════════════════════
@@ -200,23 +202,21 @@ def render_frame(frame_idx: int, total: int) -> Image.Image:
                       bcx + gr - dr*2, bcy + gr - dr*2], outline=c, width=1)
 
     draw_arc_ring(draw, bcx, bcy, RING_R_OUT, RING_R_IN,
-                  SUITE_PCT, RED_BRIGHT, RING_TRACK)
+                  100, RED_BRIGHT, RING_TRACK)
 
     # Scan dot on suite ring
-    arc_span = SUITE_PCT * 3.6
-    if arc_span > 1:
-        scan_deg = -90.0 + (t * arc_span) % arc_span
-        scan_rad = math.radians(scan_deg)
-        ring_mid = (RING_R_OUT + RING_R_IN) / 2.0
-        sx = bcx + math.cos(scan_rad) * ring_mid
-        sy = bcy + math.sin(scan_rad) * ring_mid
-        for blur in range(4, 0, -1):
-            alpha = (1.0 - blur / 5) * 0.8
-            sc = lerp_color(RED_MID, (255, 248, 249), alpha)
-            draw.ellipse([int(sx) - blur, int(sy) - blur,
-                          int(sx) + blur, int(sy) + blur], fill=sc)
-        draw.ellipse([int(sx) - 2, int(sy) - 2,
-                      int(sx) + 2, int(sy) + 2], fill=(255, 255, 255))
+    scan_deg = -90.0 + t * 360
+    scan_rad = math.radians(scan_deg)
+    ring_mid = (RING_R_OUT + RING_R_IN) / 2.0
+    sx = bcx + math.cos(scan_rad) * ring_mid
+    sy = bcy + math.sin(scan_rad) * ring_mid
+    for blur in range(4, 0, -1):
+        alpha = (1.0 - blur / 5) * 0.8
+        sc = lerp_color(RED_MID, (255, 248, 249), alpha)
+        draw.ellipse([int(sx) - blur, int(sy) - blur,
+                      int(sx) + blur, int(sy) + blur], fill=sc)
+    draw.ellipse([int(sx) - 2, int(sy) - 2,
+                  int(sx) + 2, int(sy) + 2], fill=(255, 255, 255))
 
     # Re-punch inner with pulsing tint
     inner_col = lerp_color((20, 10, 14), (40, 16, 22), pulse)
@@ -224,11 +224,11 @@ def render_frame(frame_idx: int, total: int) -> Image.Image:
                   bcx + RING_R_IN, bcy + RING_R_IN], fill=inner_col)
 
     # Ring centre text
-    pct_str = f"{SUITE_PCT}%"
+    pct_str = str(len(PROJECTS))
     bb = draw.textbbox((0, 0), pct_str, font=font_pct_lg)
     tw, th = bb[2] - bb[0], bb[3] - bb[1]
     draw.text((bcx - tw // 2, bcy - th // 2 - 3), pct_str, font=font_pct_lg, fill=TEXT_WHITE)
-    sub = "Suite"
+    sub = "Projects"
     bb2 = draw.textbbox((0, 0), sub, font=font_ring_sub)
     tw2 = bb2[2] - bb2[0]
     draw.text((bcx - tw2 // 2, bcy + th // 2 - 1), sub, font=font_ring_sub, fill=TEXT_MUTED)
@@ -244,13 +244,13 @@ def render_frame(frame_idx: int, total: int) -> Image.Image:
     # PROJECT COLUMNS (bar charts)
     # ══════════════════════════════════════════════════════════
     for i, proj in enumerate(PROJECTS):
-        col_x = BRAND_W + i * PROJ_W
+        col_x = PROJECT_X[i]
         px = col_x + BAR_PAD_X           # left content edge
         pw = PROJ_W - BAR_PAD_X * 2      # available content width
         accent_start, accent_end = project_colors(proj)
 
         # ── Project name + version ──
-        ty_name = 10
+        ty_name = 18
         draw.text((px, ty_name), proj["name"], font=font_name, fill=TEXT_WHITE)
         # version right of name
         nb = draw.textbbox((0, 0), proj["name"], font=font_name)
@@ -258,13 +258,17 @@ def render_frame(frame_idx: int, total: int) -> Image.Image:
         draw.text((vx, ty_name + 1), proj["version"], font=font_version, fill=accent_end)
 
         # ── Status line with dot ──
-        ty_status = ty_name + 15
+        ty_status = ty_name + 18
         dot_col = DOT_GREEN if proj["dot"] == "green" else DOT_BLUE
         draw.ellipse([px, ty_status + 2, px + 4, ty_status + 6], fill=dot_col)
         draw.text((px + 7, ty_status), proj["status"], font=font_status, fill=TEXT_MUTED)
 
+        if "pct" not in proj:
+            draw.text((px, ty_status + 16), proj["detail"], font=font_detail, fill=TEXT_MUTED)
+            continue
+
         # ── Progress bar with shimmer ──
-        ty_bar = ty_status + 13
+        ty_bar = ty_status + 17
         bar_x0 = px
         bar_x1 = px + pw - 32           # leave room for % label
         bar_fill_w = int((bar_x1 - bar_x0) * proj["pct"] / 100)

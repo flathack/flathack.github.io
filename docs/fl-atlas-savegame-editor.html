@@ -25,46 +25,6 @@
 
     <main>
       <a class="back-link" href="../index.html">Back to Home</a>
-      <section class="progress-diagram-card" aria-label="Project progress FL Atlas Savegame Editor">
-        <div class="progress-diagram-head">
-          <div>
-            <p class="card-kicker">Project Progress</p>
-            <h2>FL Atlas Savegame Editor</h2>
-          </div>
-          <span class="status-badge">Production-ready core</span>
-        </div>
-        <div class="progress-diagram-grid">
-          <div class="progress-donut" style="--progress: 84;">
-            <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-              <circle class="progress-donut-track" cx="60" cy="60" r="52"></circle>
-              <circle class="progress-donut-value" cx="60" cy="60" r="52"></circle>
-            </svg>
-            <div class="progress-donut-label">
-              <div>
-                <strong>74%</strong>
-                <span>Overall</span>
-              </div>
-            </div>
-          </div>
-          <div>
-            <div class="progress-bars">
-              <div class="progress-row">
-                <div class="progress-row-head"><span>Editor Features</span><span>80%</span></div>
-                <div class="progress-bar"><span style="width: 80%;"></span></div>
-              </div>
-              <div class="progress-row">
-                <div class="progress-row-head"><span>Validation and Safety</span><span>78%</span></div>
-                <div class="progress-bar"><span style="width: 78%;"></span></div>
-              </div>
-              <div class="progress-row">
-                <div class="progress-row-head"><span>Usability and QA</span><span>64%</span></div>
-                <div class="progress-bar"><span style="width: 64%;"></span></div>
-              </div>
-            </div>
-            <p class="progress-note">Current focus: additional UX improvements and edge-case support for mods.</p>
-          </div>
-        </div>
-      </section>
       <section class="page-hero">
         <div class="page-hero-copy">
           <p class="eyebrow">Project Details</p>
@@ -79,11 +39,12 @@
         <aside class="panel-card">
           <p class="panel-label">Quick Access</p>
           <ul class="compact-list">
-            <li>Current app version: v0.8.8</li>
-            <li>Download it here</li>
+            <li>Current stable release: v1.0.0</li>
+            <li>Windows x64, Windows ARM64 and Linux x64</li>
             <li>Languages: de, en, es, fr, ru</li>
           </ul>
           <div class="section-actions">
+            <a class="button button-repo" href="https://github.com/flathack/FLAtlas---Save-Game-Editor/releases/tag/v1.0.0">Download v1.0.0</a>
             <a class="button button-repo" href="https://github.com/flathack/FLAtlas---Save-Game-Editor">GitHub Repo</a>
             <a class="button button-moddb" href="https://www.moddb.com/games/freelancer/downloads/flatlas-savegame-editor">ModDB</a>
           </div>
@@ -93,7 +54,7 @@
       <section class="meta-grid">
         <article class="page-section">
           <h2>Overview</h2>
-          <p>The Savegame Editor supports vanilla, FS1 encrypted saves and mod saves, loads game information lazily for faster startup, and displays saves as `Filename - In-game Name`. Changes are only written when you explicitly save.</p>
+          <p>The Savegame Editor supports vanilla, FLS1 encrypted saves and mod saves, loads game information lazily for faster startup, and displays saves as `Filename - In-game Name`. Changes are only written when you explicitly save.</p>
         </article>
         <article class="page-section">
           <h2>Quick Facts</h2>
@@ -112,7 +73,8 @@
             <li>`Visited` with map state, current system, and reveal tools</li>
             <li>`Locked Gates` to inspect and unlock blocked jump connections</li>
             <li>`Reputation` with faction tables, templates, cleanup, and validation helpers</li>
-            <li>`Trent` for appearance elements with protection for costume-based saves</li>
+            <li>Change Trent’s body, head and hands with a live 3D preview.</li>
+            <li>Edit the save as plain text in the Expert tab.</li>
             <li>`Ship` with subareas for core components, equipment entries, and cargo entries</li>
           </ul>
         </article>
@@ -138,12 +100,11 @@
           </ul>
         </article>
         <article class="page-section">
-          <h2>Build and Configuration</h2>
+          <h2>Installation</h2>
           <ul class="doc-list">
-            <li>Requirements: Python 3.10+, PySide6, `pefile`, optional PyInstaller</li>
-            <li>Build files: `build.py`, `savegame_editor.spec`, `build.bat`, `build.sh`</li>
-            <li>Local config: `%APPDATA%\fl_editor\config.json` or `~/.config/fl_editor/config.json`</li>
-            <li>Important settings include save paths, recent files, theme, and language</li>
+            <li>Download the archive for your operating system and processor, then extract it.</li>
+            <li>Start <code>FLAtlas.SGE.Avalonia.exe</code> on Windows or <code>FLAtlas.SGE.Avalonia</code> on Linux.</li>
+            <li>Select the Freelancer or mod installation that matches your save.</li>
           </ul>
         </article>
       </section>

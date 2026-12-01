@@ -50,14 +50,14 @@
     body.export-mode .sig-content { padding: 0; gap: 0; }
 
     /* ════════════════════════════════════════════════════════════
-       SUITE SIGNATURE — 1225 × 160
-       Layout: brand-ring | project | project | project
+       SUITE SIGNATURE — 800 × 100
+       Layout: brand ring and four release columns
        ════════════════════════════════════════════════════════════ */
     .suite-sig {
       width: var(--sig-w);
       height: var(--sig-h);
       display: grid;
-      grid-template-columns: 86px 1fr 1fr 1fr;
+      grid-template-columns: 86px repeat(4, minmax(0, 1fr));
       overflow: hidden;
       background:
         linear-gradient(135deg, rgba(255, 45, 55, 0.07), transparent 40%),
@@ -136,7 +136,7 @@
 
     .brand-label em { font-style: normal; color: var(--accent-2); }
 
-    /* ─── PROJECT COLUMN (×3) — bar chart layout ─── */
+    /* ─── PROJECT COLUMN (×4) — bar chart layout ─── */
     .proj-col {
       display: flex;
       flex-direction: column;
@@ -356,14 +356,14 @@
   <section id="widget-suite" class="suite-sig"
            aria-label="FL Atlas Suite Signature 800x100">
 
-    <!-- LEFT: OVERALL SUITE RING -->
+    <!-- LEFT: SUITE PROJECT COUNT -->
     <div class="brand-col">
       <div class="brand-ring-wrap">
-        <div class="brand-ring" style="--pct: 96;"
-             role="img" aria-label="Overall suite progress: 96 %">
+        <div class="brand-ring" style="--pct: 100;"
+             role="img" aria-label="4 projects">
           <div class="brand-ring-val">
-            <strong>96%</strong>
-            <span>Suite</span>
+            <strong>4</strong>
+            <span>Projects</span>
           </div>
         </div>
       </div>
@@ -382,7 +382,7 @@
         <span class="proj-pct">89 %</span>
       </div>
       <div class="proj-detail">
-        <span>System Blueprints · Menu Scenes · Audio</span>
+        <span>Blueprints · Menu scenes · Audio</span>
         <span class="proj-target">→ v1.0</span>
       </div>
     </div>
@@ -390,35 +390,36 @@
     <!-- PROJECT 2: SAVEGAME EDITOR -->
     <div class="proj-col completed">
       <div class="proj-head">
-        <span class="proj-name">FL Atlas — Savegame Editor</span>
-        <span class="proj-version">v0.9.3</span>
+        <span class="proj-name">FLAtlas Savegame Editor</span>
+        <span class="proj-version">v1.0.0</span>
       </div>
-      <div class="proj-status"><span class="dot dot-green"></span>Released · Beta · Active</div>
+      <div class="proj-status"><span class="dot dot-green"></span>Stable release</div>
       <div class="proj-bar-wrap">
         <div class="proj-bar"><span style="width: 100%;"></span></div>
         <span class="proj-pct">100 %</span>
       </div>
       <div class="proj-detail">
-        <span>Save Editing · Inventory · Ship Swap</span>
+        <span>Save editing · Trent preview</span>
         <span class="proj-target">Complete</span>
       </div>
     </div>
 
-    <!-- PROJECT 3: FL LINGO -->
-    <div class="proj-col completed">
+    <div class="proj-col">
       <div class="proj-head">
-        <span class="proj-name">FL Lingo — Translator</span>
-        <span class="proj-version">v0.2.2</span>
+        <span class="proj-name">FLAtlas Server</span>
+        <span class="proj-version">v0.3.0</span>
       </div>
-      <div class="proj-status"><span class="dot dot-green"></span>Released · Full Release · Complete</div>
-      <div class="proj-bar-wrap">
-        <div class="proj-bar"><span style="width: 100%;"></span></div>
-        <span class="proj-pct">100 %</span>
+      <div class="proj-status"><span class="dot dot-green"></span>Windows · Linux (Wine)</div>
+      <div class="proj-detail">Multiplayer · Web console</div>
+    </div>
+
+    <div class="proj-col">
+      <div class="proj-head">
+        <span class="proj-name">FLRocket</span>
+        <span class="proj-version">v0.6.7</span>
       </div>
-      <div class="proj-detail">
-        <span>Relocalization · Auto-Translate · DLL Patch</span>
-        <span class="proj-target">Complete</span>
-      </div>
+      <div class="proj-status"><span class="dot dot-green"></span>Windows</div>
+      <div class="proj-detail">Mod launcher · Language packs</div>
     </div>
 
   </section>
@@ -426,7 +427,7 @@
   <!-- BBCode -->
   <div class="bbcode-block">
     <div class="bbcode-label">BBCode (static image — for forums):</div>
-    <code class="bbcode-code">[url=https://www.moddb.com/games/freelancer/downloads][img]https://flathack.github.io/assets/img/widgets/widget-suite.png[/img][/url]</code>
+    <code class="bbcode-code">[url=https://flathack.github.io/#projects][img]https://flathack.github.io/assets/img/widgets/widget-suite.png[/img][/url]</code>
   </div>
 
   <!-- Animated GIF -->
@@ -436,7 +437,7 @@
          alt="FL Atlas Suite — animated signature" width="800" height="100">
     <div class="bbcode-block gif-bbcode">
       <div class="bbcode-label">BBCode (animated — for forums):</div>
-      <code class="bbcode-code">[url=https://www.moddb.com/games/freelancer/downloads][img]https://flathack.github.io/assets/img/widgets/widget-animated-suite.gif[/img][/url]</code>
+      <code class="bbcode-code">[url=https://flathack.github.io/#projects][img]https://flathack.github.io/assets/img/widgets/widget-animated-suite.gif[/img][/url]</code>
     </div>
   </div>
 

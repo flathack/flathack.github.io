@@ -10,30 +10,30 @@ for y in range(H):
     ty = y / H
     c = lerp_color(BG_BRAND, BG_BRAND_B, ty)
     draw.line([(BRAND_X, y), (BRAND_X + BRAND_W - 1, y)], fill=c)
-for col_x in (PROJ1_X, PROJ2_X, PROJ3_X):
+for col_x in PROJECT_X:
     for y in range(H):
         ty = y / H
         c = lerp_color(BG_MID, BG_DARK, ty)
         draw.line([(col_x, y), (col_x + PROJ_W - 1, y)], fill=c)
 
 # Dividers
-for dx in (BRAND_W, PROJ2_X, PROJ3_X):
+for dx in PROJECT_X:
     draw.line([(dx, 0), (dx, H)], fill=DIVIDER)
 
 # Suite ring — clean, no glow / scan-dot
 bcx = BRAND_X + BRAND_W // 2
 bcy = H // 2 - 10
-draw_arc_ring(draw, bcx, bcy, RING_R_OUT, RING_R_IN, SUITE_PCT, RED_BRIGHT, RING_TRACK)
+draw_arc_ring(draw, bcx, bcy, RING_R_OUT, RING_R_IN, 100, RED_BRIGHT, RING_TRACK)
 draw.ellipse([bcx - RING_R_IN, bcy - RING_R_IN,
               bcx + RING_R_IN, bcy + RING_R_IN], fill=(30, 13, 18))
 
-pct_str = f"{SUITE_PCT}%"
+pct_str = str(len(PROJECTS))
 bb = draw.textbbox((0, 0), pct_str, font=font_pct_lg)
 tw, th = bb[2] - bb[0], bb[3] - bb[1]
 draw.text((bcx - tw // 2, bcy - th // 2 - 3), pct_str, font=font_pct_lg, fill=TEXT_WHITE)
-bb2 = draw.textbbox((0, 0), "Suite", font=font_ring_sub)
+bb2 = draw.textbbox((0, 0), "Projects", font=font_ring_sub)
 tw2 = bb2[2] - bb2[0]
-draw.text((bcx - tw2 // 2, bcy + th // 2 - 1), "Suite", font=font_ring_sub, fill=TEXT_MUTED)
+draw.text((bcx - tw2 // 2, bcy + th // 2 - 1), "Projects", font=font_ring_sub, fill=TEXT_MUTED)
 
 lbl1, lbl2 = "FL ATLAS SUITE", "by flathack"
 bb_l1 = draw.textbbox((0, 0), lbl1, font=font_brand)
@@ -43,7 +43,7 @@ draw.text((bcx - (bb_l2[2] - bb_l2[0]) // 2, H - 17), lbl2, font=font_foot, fill
 
 # Project columns — clean gradient bars, no shimmer
 for i, proj in enumerate(PROJECTS):
-    col_x = BRAND_W + i * PROJ_W
+    col_x = PROJECT_X[i]
     px = col_x + BAR_PAD_X
     pw = PROJ_W - BAR_PAD_X * 2
     accent_start, accent_end = project_colors(proj)
@@ -58,6 +58,10 @@ for i, proj in enumerate(PROJECTS):
     dot_col = DOT_GREEN if proj["dot"] == "green" else DOT_BLUE
     draw.ellipse([px, ty_status + 3, px + 5, ty_status + 8], fill=dot_col)
     draw.text((px + 9, ty_status), proj["status"], font=font_status, fill=TEXT_MUTED)
+
+    if "pct" not in proj:
+        draw.text((px, ty_status + 18), proj["detail"], font=font_detail, fill=TEXT_MUTED)
+        continue
 
     ty_bar = ty_status + 18
     bar_x0 = px
