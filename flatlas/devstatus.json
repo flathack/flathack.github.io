@@ -8,8 +8,8 @@
       "items": [
         {
           "status": "done",
-          "label": "FLAtlas v0.11.0 Beta",
-          "text": "v0.11.0 für Windows x64 und Omarchy/Arch Linux bringt einen ALE-Editor für Effekte. Die Live-Ansicht zeigt mit Open Skies v0.17.0 auch ungespeicherte Änderungen. Eine Prüfung der Werkzeuge hat Abstürze und Datenverluste behoben."
+          "label": "FLAtlas v0.11.1 Beta",
+          "text": "v0.11.1 behebt, dass FLAtlas_resources.dll unter Windows auf 4 GB anwachsen konnte. v0.11 für Windows x64 und Omarchy/Arch Linux bringt einen ALE-Editor für Effekte. Die Live-Ansicht zeigt mit Open Skies v0.17.0 auch ungespeicherte Änderungen. Eine Prüfung der Werkzeuge hat Abstürze und Datenverluste behoben."
         },
         {
           "status": "in_progress",
