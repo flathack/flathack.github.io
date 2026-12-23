@@ -44,9 +44,9 @@ BAR_PAD_X = 10   # left/right padding inside each project column
 PROJECTS = [
     {
         "name":    "FLAtlas",
-        "version": "v0.10.0",
+        "version": "v0.11.0",
         "status":  "Released · Beta · Active",
-        "detail":  "Blueprints · Menu scenes · Audio",
+        "detail":  "ALE editor · Live view · Linux",
         "target":  "→ v1.0",
         "pct":     89,
         "dot":     "green",
