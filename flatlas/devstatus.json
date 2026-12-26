@@ -8,8 +8,8 @@
       "items": [
         {
           "status": "done",
-          "label": "FLAtlas v0.12.0 Beta",
-          "text": "v0.12.0 für Windows x64 und Omarchy/Arch Linux macht die 3D-Ansicht zu einem vollständigen Systemeditor. Neu sind ein Planeteneditor für REM-Mods und ein Editor für THN-Szenen. Viele Fehler im System- und Basiseditor sind behoben."
+          "label": "FLAtlas v0.12.1 Beta",
+          "text": "v0.12.1 behebt unter Linux Fehler bei neuen Systemen und flimmernde Texturen, dazu Fehler in Auswahlfeldern und im Base Builder. v0.12 für Windows x64 und Omarchy/Arch Linux macht die 3D-Ansicht zu einem vollständigen Systemeditor. Neu sind ein Planeteneditor für REM-Mods und ein Editor für THN-Szenen. Viele Fehler im System- und Basiseditor sind behoben."
         },
         {
           "status": "in_progress",
