@@ -1,6 +1,6 @@
 {
   "title": "FLAtlas Dev Status",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "summary": "Kompakter Entwicklungsstatus für den FLAtlas-Dialog. Die Anwendung liest diese JSON später direkt von flathack.github.io/flatlas/devstatus.json.",
   "sections": [
     {
@@ -8,8 +8,8 @@
       "items": [
         {
           "status": "done",
-          "label": "FLAtlas v0.11.1 Beta",
-          "text": "v0.11.1 behebt, dass FLAtlas_resources.dll unter Windows auf 4 GB anwachsen konnte. v0.11 für Windows x64 und Omarchy/Arch Linux bringt einen ALE-Editor für Effekte. Die Live-Ansicht zeigt mit Open Skies v0.17.0 auch ungespeicherte Änderungen. Eine Prüfung der Werkzeuge hat Abstürze und Datenverluste behoben."
+          "label": "FLAtlas v0.12.0 Beta",
+          "text": "v0.12.0 für Windows x64 und Omarchy/Arch Linux macht die 3D-Ansicht zu einem vollständigen Systemeditor. Neu sind ein Planeteneditor für REM-Mods und ein Editor für THN-Szenen. Viele Fehler im System- und Basiseditor sind behoben."
         },
         {
           "status": "in_progress",
